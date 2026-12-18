@@ -18,13 +18,13 @@ Theseus was checked against what actually happened to real Dependabot pull reque
 | | |
 |---|---|
 | PRs locked | 43 |
-| Scored | 27 |
-| Matched history (yellow counted as a miss) | **12 of 27 (44%)** |
-| Green or red calls that matched history | **12 of 12** |
+| Scored | 28 |
+| Matched history (yellow counted as a miss) | **13 of 28 (46%)** |
+| Green or red calls that matched history | **13 of 13** |
 | Misses | 15 |
-| Not scored | 16 |
+| Not scored | 15 |
 
-Read this as two facts. When Theseus commits to green or red, it agreed with history 12 of 12 times. It also abstains a lot: most misses are yellow, mainly dev tools (`c8`, `@types/node`, `typescript`, `tsd`) that are run from the command line or config, not imported by source code, so Theseus will not call them proven safe. We did not change the rule after seeing these results.
+Read this as two facts. When Theseus commits to green or red, it agreed with history 13 of 13 times. It also abstains a lot: most misses are yellow, mainly dev tools (`c8`, `@types/node`, `typescript`, `tsd`) that are run from the command line or config, not imported by source code, so Theseus will not call them proven safe. We did not change the rule after seeing these results.
 
 ## Every miss
 
@@ -61,8 +61,7 @@ Read this as two facts. When Theseus commits to green or red, it agreed with his
 | [fastify/fastify-static#590](https://github.com/fastify/fastify-static/pull/590) | `@fastify/compress` 8.3.1 to 9.0.0 | safe | tests already red before the upgrade |
 | [fastify/fastify-static#602](https://github.com/fastify/fastify-static/pull/602) | `c8` 11.0.0 to 12.0.0 | safe | tests already red before the upgrade |
 | [fastify/fastify-static#631](https://github.com/fastify/fastify-static/pull/631) | `autocannon` 8.0.0 to 9.0.0 | safe | tests already red before the upgrade |
-| [pinojs/sonic-boom#232](https://github.com/pinojs/sonic-boom/pull/232) | `@sinonjs/fake-timers` 14.0.0 to 15.0.0 | safe | tests already red before the upgrade |
-| [pinojs/sonic-boom#241](https://github.com/pinojs/sonic-boom/pull/241) | `typescript` 5.9.3 to 6.0.2 | safe | tests already red before the upgrade |
+| [pinojs/sonic-boom#241](https://github.com/pinojs/sonic-boom/pull/241) | `typescript` 5.9.3 to 6.0.2 | safe | The baseline ran out of time, so upgrades cannot be judged. |
 | [pinojs/sonic-boom#249](https://github.com/pinojs/sonic-boom/pull/249) | `@types/node` 25.9.4 to 26.0.1 | safe | tests already red before the upgrade |
 | [pinojs/sonic-boom#252](https://github.com/pinojs/sonic-boom/pull/252) | `typescript` 6.0.3 to 7.0.2 | safe | tests already red before the upgrade |
 | [pinojs/sonic-boom#257](https://github.com/pinojs/sonic-boom/pull/257) | `eslint` 9.39.5 to 10.11.0 | breaking | tests already red before the upgrade |
@@ -83,5 +82,6 @@ Read this as two facts. When Theseus commits to green or red, it agreed with his
 | [pinojs/pino-pretty#520](https://github.com/pinojs/pino-pretty/pull/520) | `rimraf` 3.0.2 to 6.0.1 | breaking | red |
 | [pinojs/pino-pretty#656](https://github.com/pinojs/pino-pretty/pull/656) | `sonic-boom` 4.2.1 to 5.0.0 | safe | green |
 | [pinojs/pino-pretty#659](https://github.com/pinojs/pino-pretty/pull/659) | `tstyche` 6.2.0 to 7.1.0 | safe | green |
+| [pinojs/sonic-boom#232](https://github.com/pinojs/sonic-boom/pull/232) | `@sinonjs/fake-timers` 14.0.0 to 15.0.0 | safe | green |
 
-Generated 2026-12-18T09:16:02Z by `scripts/backtest/report.ts` from the live Convex data.
+Generated 2026-12-18T14:19:52Z by `scripts/backtest/report.ts` from the live Convex data.
