@@ -8,9 +8,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "convex": "convex dev"
+    "convex": "convex dev",
+    "deploy": "npx @convex-dev/static-hosting deploy"
   },
   "dependencies": {
+    "@convex-dev/static-hosting": "^0.2.2",
     "@daytona/sdk": "^2.16.0",
     "@sentry/node": "^11.28.0",
     "@sentry/react": "^11.28.0",
