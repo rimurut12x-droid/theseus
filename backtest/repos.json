@@ -1,0 +1,12 @@
+[
+  "fastify/fastify-cors",
+  "fastify/fastify-helmet",
+  "fastify/fastify-cookie",
+  "fastify/fastify-sensible",
+  "fastify/fastify-static",
+  "pinojs/pino-pretty",
+  "pinojs/sonic-boom",
+  "expressjs/multer",
+  "chaijs/chai",
+  "mochajs/mocha"
+]

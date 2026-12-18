@@ -40,3 +40,20 @@ export function score(rows: ScoreRow[]): { matched: number; scored: number; miss
   }
   return { matched, scored, misses: scored - matched };
 }
+
+const TITLE_RE = /^(?:[\w-]+(?:\([\w-]+\))?:\s*)?bump (\S+) from (\d[\w.+-]*) to (\d[\w.+-]*)\s*$/i;
+
+/** Parse a single-package Dependabot title for the repository root. Grouped and subdirectory bumps return null. */
+export function parseBumpTitle(title: string): { pkg: string; from: string; to: string } | null {
+  const m = TITLE_RE.exec(title.trim());
+  return m ? { pkg: m[1], from: m[2], to: m[3] } : null;
+}
+
+const LINT = /lint|format|prettier|eslint|style|commitlint|spell|markdown/i;
+const META = /dependabot|automerge|auto-merge|label|codecov|coverage|stale|welcome|cla\b|semantic|title|conventional/i;
+
+export function classifyChecks(checks: { name: string; failed: boolean }[]): { ciBuildOrTestFailed: boolean; ciOnlyLintFailed: boolean } {
+  const failed = checks.filter((c) => c.failed && !META.test(c.name));
+  const buildOrTest = failed.some((c) => !LINT.test(c.name));
+  return { ciBuildOrTestFailed: buildOrTest, ciOnlyLintFailed: failed.length > 0 && !buildOrTest };
+}

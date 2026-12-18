@@ -45,3 +45,27 @@ describe("score", () => {
     ])).toEqual({ matched: 0, scored: 3, misses: 3 });
   });
 });
+
+import { classifyChecks, parseBumpTitle } from "./backtest";
+
+describe("parseBumpTitle", () => {
+  it("reads plain and conventional Dependabot titles", () => {
+    expect(parseBumpTitle("Bump chalk from 4.1.2 to 5.0.0")).toEqual({ pkg: "chalk", from: "4.1.2", to: "5.0.0" });
+    expect(parseBumpTitle("chore(deps-dev): bump @types/node from 20.1.0 to 22.0.0")).toEqual({ pkg: "@types/node", from: "20.1.0", to: "22.0.0" });
+    expect(parseBumpTitle("build(deps): Bump tsd from 0.31.2 to 0.32.0 in /types")).toBeNull();
+  });
+  it("rejects grouped updates", () => {
+    expect(parseBumpTitle("Bump the npm_and_yarn group with 3 updates")).toBeNull();
+  });
+});
+
+describe("classifyChecks", () => {
+  it("splits failures into build/test and lint-only", () => {
+    expect(classifyChecks([{ name: "test (20)", failed: true }, { name: "lint", failed: false }])).toEqual({ ciBuildOrTestFailed: true, ciOnlyLintFailed: false });
+    expect(classifyChecks([{ name: "lint", failed: true }, { name: "test", failed: false }])).toEqual({ ciBuildOrTestFailed: false, ciOnlyLintFailed: true });
+    expect(classifyChecks([{ name: "test", failed: false }])).toEqual({ ciBuildOrTestFailed: false, ciOnlyLintFailed: false });
+  });
+  it("ignores bot and meta checks", () => {
+    expect(classifyChecks([{ name: "Dependabot", failed: true }, { name: "automerge", failed: true }])).toEqual({ ciBuildOrTestFailed: false, ciOnlyLintFailed: false });
+  });
+});
