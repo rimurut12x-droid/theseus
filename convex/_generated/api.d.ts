@@ -10,7 +10,9 @@
 
 import type * as backtest from "../backtest.js";
 import type * as changelog from "../changelog.js";
+import type * as crons from "../crons.js";
 import type * as events from "../events.js";
+import type * as presets from "../presets.js";
 import type * as rehearse from "../rehearse.js";
 import type * as runs from "../runs.js";
 import type * as sandbox from "../sandbox.js";
@@ -26,7 +28,9 @@ import type {
 declare const fullApi: ApiFromModules<{
   backtest: typeof backtest;
   changelog: typeof changelog;
+  crons: typeof crons;
   events: typeof events;
+  presets: typeof presets;
   rehearse: typeof rehearse;
   runs: typeof runs;
   sandbox: typeof sandbox;
