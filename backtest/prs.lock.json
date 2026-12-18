@@ -1,0 +1,834 @@
+{
+  "lockedAt": "2026-12-18T07:35:28Z",
+  "prs": [
+    {
+      "number": 414,
+      "url": "https://github.com/fastify/fastify-cors/pull/414",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "61789f11d81a14ac52f506150aaf6b240b948bdd",
+      "pkg": "c8",
+      "from": "11.0.0",
+      "to": "12.0.0",
+      "owner": "fastify",
+      "repo": "fastify-cors",
+      "label": "safe"
+    },
+    {
+      "number": 400,
+      "url": "https://github.com/fastify/fastify-cors/pull/400",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "4de0a204659718aa0af27c081466202b65646f13",
+      "pkg": "neostandard",
+      "from": "0.12.2",
+      "to": "0.13.0",
+      "owner": "fastify",
+      "repo": "fastify-cors",
+      "label": "safe"
+    },
+    {
+      "number": 393,
+      "url": "https://github.com/fastify/fastify-cors/pull/393",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "b2958287f382b2432eea518d3f842837e59a6640",
+      "pkg": "c8",
+      "from": "10.1.3",
+      "to": "11.0.0",
+      "owner": "fastify",
+      "repo": "fastify-cors",
+      "label": "safe"
+    },
+    {
+      "number": 390,
+      "url": "https://github.com/fastify/fastify-cors/pull/390",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "db4ceb6323baf602e8620a1b42c9dab37dbb1f0f",
+      "pkg": "@types/node",
+      "from": "24.10.4",
+      "to": "25.0.3",
+      "owner": "fastify",
+      "repo": "fastify-cors",
+      "label": "safe"
+    },
+    {
+      "number": 385,
+      "url": "https://github.com/fastify/fastify-cors/pull/385",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "4c03abe6151c6dd3a6252b76660f2f87c1fb7f4e",
+      "pkg": "tsd",
+      "from": "0.32.0",
+      "to": "0.33.0",
+      "owner": "fastify",
+      "repo": "fastify-cors",
+      "label": "safe"
+    },
+    {
+      "number": 379,
+      "url": "https://github.com/fastify/fastify-cors/pull/379",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "de3cdbdb2bde9c7001c0c0a4bc3cac4f6b3a0de4",
+      "pkg": "typescript",
+      "from": "5.8.3",
+      "to": "5.9.2",
+      "owner": "fastify",
+      "repo": "fastify-cors",
+      "label": "safe"
+    },
+    {
+      "number": 220,
+      "url": "https://github.com/fastify/fastify-helmet/pull/220",
+      "merged": true,
+      "filesChanged": [
+        "README.md",
+        "package.json",
+        "types/index.test-d.ts"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": true,
+      "superseded": false,
+      "baseSha": "b3a3ba2167913c62d48b63e7428d0430acf50535",
+      "pkg": "helmet",
+      "from": "6.2.0",
+      "to": "7.0.0",
+      "owner": "fastify",
+      "repo": "fastify-helmet",
+      "label": "breaking"
+    },
+    {
+      "number": 201,
+      "url": "https://github.com/fastify/fastify-helmet/pull/201",
+      "merged": true,
+      "filesChanged": [
+        "package.json",
+        "test/global.test.js",
+        "test/routes.test.js",
+        "types/index.test-d.ts"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": true,
+      "superseded": false,
+      "baseSha": "0b139831e3e0641860f538dde4597498df4c8d78",
+      "pkg": "helmet",
+      "from": "5.1.1",
+      "to": "6.0.0",
+      "owner": "fastify",
+      "repo": "fastify-helmet",
+      "label": "breaking"
+    },
+    {
+      "number": 317,
+      "url": "https://github.com/fastify/fastify-helmet/pull/317",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "928d9b59b96754000cde860a1026fbe1d23ef560",
+      "pkg": "c8",
+      "from": "11.0.0",
+      "to": "12.0.0",
+      "owner": "fastify",
+      "repo": "fastify-helmet",
+      "label": "safe"
+    },
+    {
+      "number": 304,
+      "url": "https://github.com/fastify/fastify-helmet/pull/304",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "005cc9cf0a311079a33270c0a762e678f8ce33e6",
+      "pkg": "neostandard",
+      "from": "0.12.2",
+      "to": "0.13.0",
+      "owner": "fastify",
+      "repo": "fastify-helmet",
+      "label": "safe"
+    },
+    {
+      "number": 300,
+      "url": "https://github.com/fastify/fastify-helmet/pull/300",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "3137877f0157565e97e06cf190f41d3ec7ee69bc",
+      "pkg": "c8",
+      "from": "10.1.3",
+      "to": "11.0.0",
+      "owner": "fastify",
+      "repo": "fastify-helmet",
+      "label": "safe"
+    },
+    {
+      "number": 297,
+      "url": "https://github.com/fastify/fastify-helmet/pull/297",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "b98e9801eb30a34c24362964ce2d6f75d4b55c32",
+      "pkg": "@types/node",
+      "from": "24.10.4",
+      "to": "25.0.3",
+      "owner": "fastify",
+      "repo": "fastify-helmet",
+      "label": "safe"
+    },
+    {
+      "number": 365,
+      "url": "https://github.com/fastify/fastify-cookie/pull/365",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "fb92235cb96c0e7eb9d44794ed0adb86dbffdecf",
+      "pkg": "c8",
+      "from": "11.0.0",
+      "to": "12.0.0",
+      "owner": "fastify",
+      "repo": "fastify-cookie",
+      "label": "safe"
+    },
+    {
+      "number": 350,
+      "url": "https://github.com/fastify/fastify-cookie/pull/350",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "6f0969434125fdfb2292487b16865b8921f72c07",
+      "pkg": "sinon",
+      "from": "21.1.2",
+      "to": "22.0.0",
+      "owner": "fastify",
+      "repo": "fastify-cookie",
+      "label": "safe"
+    },
+    {
+      "number": 342,
+      "url": "https://github.com/fastify/fastify-cookie/pull/342",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "39a7c7e2180003ca4a41f225a17fc9a5120970ff",
+      "pkg": "neostandard",
+      "from": "0.12.2",
+      "to": "0.13.0",
+      "owner": "fastify",
+      "repo": "fastify-cookie",
+      "label": "safe"
+    },
+    {
+      "number": 339,
+      "url": "https://github.com/fastify/fastify-cookie/pull/339",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "6a433577e00a6f11b25ca9c7707a53d1513f51ec",
+      "pkg": "c8",
+      "from": "10.1.3",
+      "to": "11.0.0",
+      "owner": "fastify",
+      "repo": "fastify-cookie",
+      "label": "safe"
+    },
+    {
+      "number": 336,
+      "url": "https://github.com/fastify/fastify-cookie/pull/336",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "a7d7a24ac97ba1e2d5598bbac779d38635777903",
+      "pkg": "@types/node",
+      "from": "24.10.4",
+      "to": "25.0.3",
+      "owner": "fastify",
+      "repo": "fastify-cookie",
+      "label": "safe"
+    },
+    {
+      "number": 332,
+      "url": "https://github.com/fastify/fastify-cookie/pull/332",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "4f55247afad2ed115434b30f271afa766c20042b",
+      "pkg": "tsd",
+      "from": "0.32.0",
+      "to": "0.33.0",
+      "owner": "fastify",
+      "repo": "fastify-cookie",
+      "label": "safe"
+    },
+    {
+      "number": 227,
+      "url": "https://github.com/fastify/fastify-sensible/pull/227",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "2977e3f3ecae205d442d1a3adc6f29d73f5728d9",
+      "pkg": "@fastify/rate-limit",
+      "from": "10.3.0",
+      "to": "11.0.0",
+      "owner": "fastify",
+      "repo": "fastify-sensible",
+      "label": "safe"
+    },
+    {
+      "number": 219,
+      "url": "https://github.com/fastify/fastify-sensible/pull/219",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "70787cc3334c8ad19f4c6f80f39703dc2498aac4",
+      "pkg": "neostandard",
+      "from": "0.12.2",
+      "to": "0.13.0",
+      "owner": "fastify",
+      "repo": "fastify-sensible",
+      "label": "safe"
+    },
+    {
+      "number": 209,
+      "url": "https://github.com/fastify/fastify-sensible/pull/209",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "941e257f6e0570f6556fd3f1870b898de9fe2af2",
+      "pkg": "@types/node",
+      "from": "24.10.4",
+      "to": "25.0.3",
+      "owner": "fastify",
+      "repo": "fastify-sensible",
+      "label": "safe"
+    },
+    {
+      "number": 205,
+      "url": "https://github.com/fastify/fastify-sensible/pull/205",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "a41c50b91c698b1e46300cd384aaed13f34e3b51",
+      "pkg": "borp",
+      "from": "0.20.2",
+      "to": "0.21.0",
+      "owner": "fastify",
+      "repo": "fastify-sensible",
+      "label": "safe"
+    },
+    {
+      "number": 203,
+      "url": "https://github.com/fastify/fastify-sensible/pull/203",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "5f2d16d636a5234204db2760846ea711c7f33713",
+      "pkg": "tsd",
+      "from": "0.32.0",
+      "to": "0.33.0",
+      "owner": "fastify",
+      "repo": "fastify-sensible",
+      "label": "safe"
+    },
+    {
+      "number": 200,
+      "url": "https://github.com/fastify/fastify-sensible/pull/200",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "ce29cf06e703947b1276b0e8c84270766b533604",
+      "pkg": "@types/node",
+      "from": "22.15.34",
+      "to": "24.0.8",
+      "owner": "fastify",
+      "repo": "fastify-sensible",
+      "label": "safe"
+    },
+    {
+      "number": 584,
+      "url": "https://github.com/fastify/fastify-static/pull/584",
+      "merged": false,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": true,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "2f792ea6b27a4db6cacb4e3ca74d9a36a94ac897",
+      "pkg": "content-disposition",
+      "from": "1.1.0",
+      "to": "2.0.1",
+      "owner": "fastify",
+      "repo": "fastify-static",
+      "label": "breaking"
+    },
+    {
+      "number": 397,
+      "url": "https://github.com/fastify/fastify-static/pull/397",
+      "merged": true,
+      "filesChanged": [
+        ".eslintrc.json",
+        "package.json",
+        "tsconfig.eslint.json",
+        "types/index.d.ts",
+        "types/index.test-d.ts"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": true,
+      "superseded": false,
+      "baseSha": "ebfc5b0bf204b3257dee3d43e3885ed510a11292",
+      "pkg": "@typescript-eslint/eslint-plugin",
+      "from": "2.34.0",
+      "to": "6.2.1",
+      "owner": "fastify",
+      "repo": "fastify-static",
+      "label": "breaking"
+    },
+    {
+      "number": 631,
+      "url": "https://github.com/fastify/fastify-static/pull/631",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "24c91923d5d1f92f82851d7d6720e30c3221a05b",
+      "pkg": "autocannon",
+      "from": "8.0.0",
+      "to": "9.0.0",
+      "owner": "fastify",
+      "repo": "fastify-static",
+      "label": "safe"
+    },
+    {
+      "number": 602,
+      "url": "https://github.com/fastify/fastify-static/pull/602",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "7a9d1c638dfad3f43973a90a3394e0207ee2ad20",
+      "pkg": "c8",
+      "from": "11.0.0",
+      "to": "12.0.0",
+      "owner": "fastify",
+      "repo": "fastify-static",
+      "label": "safe"
+    },
+    {
+      "number": 590,
+      "url": "https://github.com/fastify/fastify-static/pull/590",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "2f792ea6b27a4db6cacb4e3ca74d9a36a94ac897",
+      "pkg": "@fastify/compress",
+      "from": "8.3.1",
+      "to": "9.0.0",
+      "owner": "fastify",
+      "repo": "fastify-static",
+      "label": "safe"
+    },
+    {
+      "number": 552,
+      "url": "https://github.com/fastify/fastify-static/pull/552",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "4eec6717e8781f4dc8f5e776d029843f8b86c834",
+      "pkg": "@types/node",
+      "from": "24.10.4",
+      "to": "25.0.3",
+      "owner": "fastify",
+      "repo": "fastify-static",
+      "label": "safe"
+    },
+    {
+      "number": 683,
+      "url": "https://github.com/pinojs/pino-pretty/pull/683",
+      "merged": false,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": true,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "0ebe244e63619f7ec5fd0abb9e89f5038cfd25dd",
+      "pkg": "eslint",
+      "from": "9.39.5",
+      "to": "10.11.0",
+      "owner": "pinojs",
+      "repo": "pino-pretty",
+      "label": "breaking"
+    },
+    {
+      "number": 675,
+      "url": "https://github.com/pinojs/pino-pretty/pull/675",
+      "merged": false,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": true,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "0ebe244e63619f7ec5fd0abb9e89f5038cfd25dd",
+      "pkg": "typescript",
+      "from": "6.0.3",
+      "to": "7.0.2",
+      "owner": "pinojs",
+      "repo": "pino-pretty",
+      "label": "breaking"
+    },
+    {
+      "number": 520,
+      "url": "https://github.com/pinojs/pino-pretty/pull/520",
+      "merged": true,
+      "filesChanged": [
+        "lib/utils/build-safe-sonic-boom.test.js",
+        "package.json",
+        "test/cli-rc.test.js"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": true,
+      "superseded": false,
+      "baseSha": "7d8015e10ebc696677dd65bf44e0949f8370951e",
+      "pkg": "rimraf",
+      "from": "3.0.2",
+      "to": "6.0.1",
+      "owner": "pinojs",
+      "repo": "pino-pretty",
+      "label": "breaking"
+    },
+    {
+      "number": 669,
+      "url": "https://github.com/pinojs/pino-pretty/pull/669",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "4e11bd7da10e760606e16f0ce61f801cad4897d6",
+      "pkg": "@types/node",
+      "from": "25.9.4",
+      "to": "26.0.1",
+      "owner": "pinojs",
+      "repo": "pino-pretty",
+      "label": "safe"
+    },
+    {
+      "number": 659,
+      "url": "https://github.com/pinojs/pino-pretty/pull/659",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "d7138e1e198ab2227a58be6b41ff248f2ad39765",
+      "pkg": "tstyche",
+      "from": "6.2.0",
+      "to": "7.1.0",
+      "owner": "pinojs",
+      "repo": "pino-pretty",
+      "label": "safe"
+    },
+    {
+      "number": 656,
+      "url": "https://github.com/pinojs/pino-pretty/pull/656",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "859b19fb20e12102d8f5921cdd7edacdb4a0fb7a",
+      "pkg": "sonic-boom",
+      "from": "4.2.1",
+      "to": "5.0.0",
+      "owner": "pinojs",
+      "repo": "pino-pretty",
+      "label": "safe"
+    },
+    {
+      "number": 257,
+      "url": "https://github.com/pinojs/sonic-boom/pull/257",
+      "merged": false,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": true,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "83864826072b60a35ff2899a598d314f17acf55a",
+      "pkg": "eslint",
+      "from": "9.39.5",
+      "to": "10.11.0",
+      "owner": "pinojs",
+      "repo": "sonic-boom",
+      "label": "breaking"
+    },
+    {
+      "number": 252,
+      "url": "https://github.com/pinojs/sonic-boom/pull/252",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "9c5ea0e7d227cb78f711e7103726bc5b553c3081",
+      "pkg": "typescript",
+      "from": "6.0.3",
+      "to": "7.0.2",
+      "owner": "pinojs",
+      "repo": "sonic-boom",
+      "label": "safe"
+    },
+    {
+      "number": 249,
+      "url": "https://github.com/pinojs/sonic-boom/pull/249",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "602aa956f4db141f5167a3d7fed517c940cbc8c9",
+      "pkg": "@types/node",
+      "from": "25.9.4",
+      "to": "26.0.1",
+      "owner": "pinojs",
+      "repo": "sonic-boom",
+      "label": "safe"
+    },
+    {
+      "number": 241,
+      "url": "https://github.com/pinojs/sonic-boom/pull/241",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "2f9b58b18f92fc958c8bbe19fcd0d47a97033bb1",
+      "pkg": "typescript",
+      "from": "5.9.3",
+      "to": "6.0.2",
+      "owner": "pinojs",
+      "repo": "sonic-boom",
+      "label": "safe"
+    },
+    {
+      "number": 237,
+      "url": "https://github.com/pinojs/sonic-boom/pull/237",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "d9d8f8a71bf7b5641711725ed5b41c72cd4b8dbe",
+      "pkg": "@types/node",
+      "from": "24.10.4",
+      "to": "25.0.3",
+      "owner": "pinojs",
+      "repo": "sonic-boom",
+      "label": "safe"
+    },
+    {
+      "number": 232,
+      "url": "https://github.com/pinojs/sonic-boom/pull/232",
+      "merged": true,
+      "filesChanged": [
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "4a3956199f0c91c0f92168adaf0d708a7d4dd956",
+      "pkg": "@sinonjs/fake-timers",
+      "from": "14.0.0",
+      "to": "15.0.0",
+      "owner": "pinojs",
+      "repo": "sonic-boom",
+      "label": "safe"
+    },
+    {
+      "number": 1671,
+      "url": "https://github.com/chaijs/chai/pull/1671",
+      "merged": true,
+      "filesChanged": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "ciBuildOrTestFailed": false,
+      "ciOnlyLintFailed": false,
+      "maintainerSourceCommit": false,
+      "superseded": false,
+      "baseSha": "93409cd3f7975f67cae95c780c81a056eed364ac",
+      "pkg": "esbuild",
+      "from": "0.19.10",
+      "to": "0.25.0",
+      "owner": "chaijs",
+      "repo": "chai",
+      "label": "safe"
+    }
+  ]
+}
