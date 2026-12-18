@@ -32,6 +32,7 @@ export default defineSchema({
     message: v.optional(v.string()),
     createdAt: v.number(),
     finishedAt: v.optional(v.number()),
+    target: v.optional(v.object({ pkg: v.string(), from: v.string(), to: v.string() })),
   })
     .index("by_createdAt", ["createdAt"])
     .index("by_kind", ["kind"])

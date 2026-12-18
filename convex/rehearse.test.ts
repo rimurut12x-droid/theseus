@@ -44,6 +44,20 @@ describe("validateAndBaseline", () => {
     expect(run?.message).toBe("Your tests are already red before any upgrade.");
   });
 
+  it("backtest runs rehearse only the PR's package at the PR's version, skipping outdated", async () => {
+    script.unshift([/outdated/, fail(outdated(3))]);
+    const t = convexTest(schema, modules);
+    const runId = await t.run((ctx) =>
+      ctx.db.insert("runs", {
+        owner: "o", repo: "r", kind: "backtest", status: "queued", createdAt: 1, sha: "abc123",
+        target: { pkg: "chalk", from: "4.1.2", to: "5.0.1" },
+      }),
+    );
+    await t.action(internal.rehearse.validateAndBaseline, { runId });
+    const jobs = await t.run((ctx) => ctx.db.query("jobs").collect());
+    expect(jobs.map((j) => [j.pkg, j.current, j.targetVersion, j.major])).toEqual([["chalk", "4.1.2", "5.0.1", true]]);
+  });
+
   it("parses outdated output even though the command exits 1", async () => {
     script.unshift([/outdated/, fail(outdated(2))]);
     const t = convexTest(schema, modules);

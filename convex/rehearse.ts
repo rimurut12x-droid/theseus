@@ -125,6 +125,15 @@ export const validateAndBaseline = internalAction({
           await ctx.runMutation(internal.events.setRun, { runId, status: bad.result.stage === "test" && bad.result.status === "fail" ? "baseline_red" : "failed", message, finished: true });
           return;
         }
+        if (run.target) {
+          const { pkg: name, from, to } = run.target;
+          await ctx.runMutation(internal.events.setRun, { runId, status: "rehearsing" });
+          await ctx.runMutation(internal.events.addJobs, {
+            runId,
+            targets: [{ pkg: name, current: from, latest: to, targetVersion: to, major: from.split(".")[0] !== to.split(".")[0] }],
+          });
+          return;
+        }
         const od = await sh(ctx, c, pmCommands(pm).outdated, 120);
         const targets = selectTargets(parseOutdated(pm, od.output));
         if (!targets.length) {

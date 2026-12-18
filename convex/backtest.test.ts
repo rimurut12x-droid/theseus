@@ -58,3 +58,42 @@ describe("backtest", () => {
     });
   });
 });
+
+import { internal } from "./_generated/api";
+
+const lockRow = (n: number) => ({
+  owner: "o", repo: "r", number: n, url: `https://github.com/o/r/pull/${n}`, pkg: "p", from: "1.0.0", to: "2.0.0",
+  baseSha: `sha${n}`, label: "safe" as const,
+});
+
+describe("backtest import and pump", () => {
+  it("importLock is idempotent", async () => {
+    const t = convexTest(schema, modules);
+    const lock = { lockedAt: LOCK, prs: [lockRow(1), lockRow(2)] };
+    await t.mutation(internal.backtest.importLock, lock);
+    await t.mutation(internal.backtest.importLock, lock);
+    expect(await t.run((ctx) => ctx.db.query("backtest").collect())).toHaveLength(2);
+  });
+
+  it("pump keeps at most 5 backtest runs in flight, at the PR base commit and version", async () => {
+    const t = convexTest(schema, modules);
+    await t.mutation(internal.backtest.importLock, { lockedAt: LOCK, prs: [1, 2, 3, 4, 5, 6, 7].map(lockRow) });
+    await t.mutation(internal.backtest.pump, {});
+    await t.mutation(internal.backtest.pump, {});
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(5);
+    expect(runs[0]).toMatchObject({ kind: "backtest", sha: "sha1", target: { pkg: "p", from: "1.0.0", to: "2.0.0" } });
+    const linked = await t.run((ctx) => ctx.db.query("backtest").collect());
+    expect(linked.filter((r) => r.runId)).toHaveLength(5);
+  });
+
+  it("a finished backtest run pulls the next row", async () => {
+    const t = convexTest(schema, modules);
+    await t.mutation(internal.backtest.importLock, { lockedAt: LOCK, prs: [1, 2, 3, 4, 5, 6].map(lockRow) });
+    await t.mutation(internal.backtest.pump, {});
+    const first = await t.run((ctx) => ctx.db.query("runs").first());
+    await t.mutation(internal.events.setRun, { runId: first!._id, status: "baseline_red", finished: true });
+    const scheduled = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+    expect(scheduled.map((s) => s.name)).toContain("backtest:pump");
+  });
+});

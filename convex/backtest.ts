@@ -1,6 +1,45 @@
 import { score } from "../core/backtest";
 import type { Doc } from "./_generated/dataModel";
-import { query, type QueryCtx } from "./_generated/server";
+import { v } from "convex/values";
+import { internal } from "./_generated/api";
+import { internalMutation, query, type QueryCtx } from "./_generated/server";
+
+const IN_FLIGHT = 5;
+const lockRowV = v.object({
+  owner: v.string(), repo: v.string(), number: v.number(), url: v.string(), pkg: v.string(), from: v.string(), to: v.string(),
+  baseSha: v.string(), label: v.union(v.literal("safe"), v.literal("breaking")),
+});
+
+export const importLock = internalMutation({
+  args: { lockedAt: v.string(), prs: v.array(lockRowV) },
+  handler: async (ctx, { lockedAt, prs }) => {
+    for (const pr of prs) {
+      const seen = await ctx.db.query("backtest").withIndex("by_url", (q) => q.eq("url", pr.url)).unique();
+      if (!seen) await ctx.db.insert("backtest", { ...pr, lockedAt });
+    }
+  },
+});
+
+export const pump = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const runs = await ctx.db.query("runs").withIndex("by_kind", (q) => q.eq("kind", "backtest")).take(500);
+    let active = runs.filter((r) => r.status === "queued" || r.status === "baseline" || r.status === "rehearsing").length;
+    if (active >= IN_FLIGHT) return;
+    const rows = (await ctx.db.query("backtest").take(500)).filter((r) => !r.runId);
+    rows.sort((a, b) => a.url.localeCompare(b.url, "en", { numeric: true }));
+    for (const row of rows) {
+      if (active >= IN_FLIGHT) break;
+      const runId = await ctx.db.insert("runs", {
+        owner: row.owner, repo: row.repo, sha: row.baseSha, kind: "backtest", status: "queued", createdAt: Date.now(),
+        target: { pkg: row.pkg, from: row.from, to: row.to },
+      });
+      await ctx.db.patch("backtest", row._id, { runId });
+      await ctx.scheduler.runAfter(0, internal.rehearse.validateAndBaseline, { runId });
+      active++;
+    }
+  },
+});
 
 type RowVerdict = Doc<"jobs">["verdict"] | "not_scored" | "pending";
 

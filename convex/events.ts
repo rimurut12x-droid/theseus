@@ -35,6 +35,7 @@ export const setRun = internalMutation({
   handler: async (ctx, { runId, finished, ...patch }) => {
     const clean = Object.fromEntries(Object.entries(patch).filter(([, x]) => x !== undefined));
     await ctx.db.patch("runs", runId, { ...clean, ...(finished ? { finishedAt: Date.now() } : {}) });
+    if (finished) await pumpIfBacktest(ctx, runId);
   },
 });
 
@@ -86,6 +87,7 @@ export async function dispatchJobs(ctx: MutationCtx, runId: Id<"runs">) {
   }
   if (jobs.length && jobs.every((j) => j.state === "done")) {
     await ctx.db.patch("runs", runId, { status: "done", finishedAt: Date.now() });
+    await pumpIfBacktest(ctx, runId);
   }
 }
 
@@ -95,3 +97,8 @@ export const setChangelog = internalMutation({
     await ctx.db.patch("jobs", jobId, { changelog });
   },
 });
+
+async function pumpIfBacktest(ctx: MutationCtx, runId: Id<"runs">) {
+  const run = await ctx.db.get("runs", runId);
+  if (run?.kind === "backtest") await ctx.scheduler.runAfter(0, internal.backtest.pump, {});
+}
