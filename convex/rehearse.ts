@@ -1,5 +1,6 @@
 "use node";
 import { v } from "convex/values";
+import { ACTION_BUDGET_MS, stageBudget } from "../core/budget";
 import { errorExcerpt, failingTests } from "../core/failures";
 import { isImported } from "../core/imports";
 import { pickNode } from "../core/node";
@@ -16,13 +17,14 @@ import { validateRepoFiles } from "./validate";
 export const MSG_BASELINE_RED = "Your tests are already red before any upgrade.";
 export const MSG_NO_BUILD = "The project does not install or build on a clean machine, so upgrades cannot be judged.";
 export const MSG_UP_TO_DATE = "Every direct dependency is already on its latest version.";
+export const MSG_OUTDATED_UNREADABLE = "Could not read the list of outdated packages, so nothing was rehearsed.";
 
 const DIR = "/home/daytona/repo";
 const TIMEOUT: Record<Stage, number> = { install: 300, build: 300, typecheck: 300, test: 600 };
 const MAX_LINES = 400;
 
 type Pkg = { scripts?: Record<string, string> };
-type Ctx = { runId: Id<"runs">; jobId?: Id<"jobs">; box: Box; node: string };
+type Ctx = { runId: Id<"runs">; jobId?: Id<"jobs">; box: Box; node: string; deadline: number };
 
 function nodePrefix(node: string): string {
   return `export N_PREFIX=$HOME/.n PATH=$HOME/.n/bin:$PATH CI=1 FORCE_COLOR=0; (node -v | grep -q "^v${node}\\.") || npx -y n ${node} >/dev/null 2>&1;`;
@@ -41,8 +43,13 @@ async function log(ctx: ActionCtx, c: Ctx, text: string) {
   }
 }
 
-async function sh(ctx: ActionCtx, c: Ctx, cmd: string, timeoutSec: number, cwd = DIR) {
+async function sh(ctx: ActionCtx, c: Ctx, cmd: string, wantSec: number, cwd = DIR) {
   await log(ctx, c, `$ ${cmd}`);
+  const timeoutSec = stageBudget(wantSec, c.deadline, Date.now());
+  if (timeoutSec === 0) {
+    await log(ctx, c, "[not started: the time limit for this rehearsal was used up]");
+    return { exitCode: null, output: "", timedOut: true };
+  }
   const r = await exec(c.box, `${nodePrefix(c.node)} ${cmd}`, { cwd, timeoutSec });
   await log(ctx, c, r.timedOut ? `${r.output}\n[timed out after ${timeoutSec}s]` : r.output);
   return r;
@@ -109,8 +116,9 @@ export const validateAndBaseline = internalAction({
     const run = await ctx.runQuery(internal.events.getRun, { runId });
     if (!run) return;
     await ctx.runMutation(internal.events.setRun, { runId, status: "baseline" });
+    const t0 = Date.now();
     const box = await openBox();
-    const c: Ctx = { runId, box, node: "22" };
+    const c: Ctx = { runId, box, node: "22", deadline: t0 + ACTION_BUDGET_MS };
     try {
       await withSpan("baseline", { repo: `${run.owner}/${run.repo}` }, async () => {
         await checkout(ctx, c, run.owner, run.repo, run.sha);
@@ -140,7 +148,12 @@ export const validateAndBaseline = internalAction({
           return;
         }
         const od = await sh(ctx, c, pmCommands(pm).outdated, 120);
-        const targets = selectTargets(parseOutdated(pm, od.output));
+        const list = od.timedOut ? null : parseOutdated(pm, od.output);
+        if (!list) {
+          await ctx.runMutation(internal.events.setRun, { runId, status: "failed", message: MSG_OUTDATED_UNREADABLE, finished: true });
+          return;
+        }
+        const targets = selectTargets(list);
         if (!targets.length) {
           await ctx.runMutation(internal.events.setRun, { runId, status: "done", message: MSG_UP_TO_DATE, finished: true });
           return;
@@ -164,14 +177,17 @@ export const validateAndBaseline = internalAction({
 
 async function importedBy(c: Ctx, pkg: string): Promise<boolean> {
   const esc = pkg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Out of time: report "not proven" (yellow) rather than guess that the package is used.
+  const budget = stageBudget(60, c.deadline, Date.now());
+  if (budget === 0) return false;
   const found = await exec(
     c.box,
     `grep -rlE "['\\"\\\`]${esc}(/|['\\"\\\`])" --include='*.js' --include='*.mjs' --include='*.cjs' --include='*.ts' --include='*.mts' --include='*.cts' --include='*.jsx' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git . | head -50`,
-    { cwd: DIR, timeoutSec: 60 },
+    { cwd: DIR, timeoutSec: Math.min(budget, 30) },
   );
   const paths = found.output.split("\n").map((p) => p.trim()).filter(Boolean);
   if (!paths.length) return false;
-  const src = await exec(c.box, `cat -- ${paths.map((p) => `'${p.replace(/'/g, "")}'`).join(" ")}`, { cwd: DIR, timeoutSec: 60 });
+  const src = await exec(c.box, `cat -- ${paths.map((p) => `'${p.replace(/'/g, "")}'`).join(" ")}`, { cwd: DIR, timeoutSec: Math.min(budget, 30) });
   return isImported(pkg, [{ path: "matched", text: src.output }]);
 }
 
@@ -181,8 +197,9 @@ export const rehearsePackage = internalAction({
     const run = await ctx.runQuery(internal.events.getRun, { runId });
     const job = await ctx.runQuery(internal.events.getJob, { jobId });
     if (!run || !job) return;
+    const t0 = Date.now();
     const box = await openBox();
-    const c: Ctx = { runId, jobId, box, node: run.node ?? "22" };
+    const c: Ctx = { runId, jobId, box, node: run.node ?? "22", deadline: t0 + ACTION_BUDGET_MS };
     const pm: PM = run.pm ?? "npm";
     const version = job.targetVersion ?? job.latest;
     let stages: StageResult[] = [];

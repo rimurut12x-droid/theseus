@@ -77,6 +77,23 @@ describe("validateAndBaseline", () => {
     expect(jobs.filter((j) => j.state === "queued")).toHaveLength(2);
   });
 
+  it("stops the run instead of claiming everything is up to date when outdated output is unreadable", async () => {
+    script.unshift([/outdated/, fail("npm error code ETIMEDOUT")]);
+    const t = convexTest(schema, modules);
+    const runId = await newRun(t);
+    await t.action(internal.rehearse.validateAndBaseline, { runId });
+    const run = await t.run((ctx) => ctx.db.get("runs", runId));
+    expect(run).toMatchObject({ status: "failed", message: "Could not read the list of outdated packages, so nothing was rehearsed." });
+  });
+
+  it("stops the run when the outdated check times out", async () => {
+    script.unshift([/outdated/, { exitCode: null, output: "{}", timedOut: true }]);
+    const t = convexTest(schema, modules);
+    const runId = await newRun(t);
+    await t.action(internal.rehearse.validateAndBaseline, { runId });
+    expect((await t.run((ctx) => ctx.db.get("runs", runId)))?.status).toBe("failed");
+  });
+
   it("rejects a monorepo before installing", async () => {
     script = [[/cat package\.json/, ok(JSON.stringify({ workspaces: ["a"], scripts: { test: "x" } }))]];
     const t = convexTest(schema, modules);
@@ -166,6 +183,34 @@ describe("rehearsePackage", () => {
     const { runId, jobId } = await setup(t);
     await t.action(internal.rehearse.rehearsePackage, { runId, jobId });
     expect((await t.run((ctx) => ctx.db.get("jobs", jobId)))?.verdict).toBe("yellow");
+  });
+
+  it("marks the package grey, without starting tests, when the action time budget is used up", async () => {
+    let clock = Date.now();
+    const now = vi.spyOn(Date, "now").mockImplementation(() => clock);
+    const sandbox = await import("./sandbox");
+    const real = vi.mocked(sandbox.exec).getMockImplementation()!;
+    vi.mocked(sandbox.exec).mockImplementation(async (box, cmd, opts) => {
+      if (/install/.test(cmd)) clock += 8.5 * 60 * 1000;
+      return real(box, cmd, opts);
+    });
+    const t = convexTest(schema, modules);
+    const { runId, jobId } = await setup(t);
+    await t.action(internal.rehearse.rehearsePackage, { runId, jobId });
+    const cmds = vi.mocked(sandbox.exec).mock.calls.map((c) => c[1]);
+    vi.mocked(sandbox.exec).mockImplementation(real);
+    now.mockRestore();
+    expect(cmds.some((c) => /run test/.test(c))).toBe(false);
+    expect((await t.run((ctx) => ctx.db.get("jobs", jobId)))?.verdict).toBe("grey");
+  });
+
+  it("never gives a stage more time than the action has left", async () => {
+    const sandbox = await import("./sandbox");
+    const t = convexTest(schema, modules);
+    const { runId, jobId } = await setup(t);
+    await t.action(internal.rehearse.rehearsePackage, { runId, jobId });
+    const timeouts = vi.mocked(sandbox.exec).mock.calls.map((c) => c[2].timeoutSec);
+    expect(Math.max(...timeouts)).toBeLessThanOrEqual(9 * 60 - 30);
   });
 
   it("requeues a grey backtest job once", async () => {

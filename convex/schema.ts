@@ -52,6 +52,7 @@ export default defineSchema({
     excerpt: v.optional(v.string()),
     changelog: v.optional(v.array(v.string())),
     sentryEventId: v.optional(v.string()),
+    startedAt: v.optional(v.number()),
   }).index("by_run", ["runId"]),
   events: defineTable({
     runId: v.id("runs"),
