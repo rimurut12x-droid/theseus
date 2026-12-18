@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { parseRepoUrl } from "../core/repoUrl";
 import { internal } from "./_generated/api";
 import type { Doc } from "./_generated/dataModel";
+import { PRESETS } from "./presets";
 import { mutation, query } from "./_generated/server";
 
 export const MSG_CAP = "Today's live runs are used up. Try again after 00:00 UTC.";
@@ -69,6 +70,7 @@ export const replays = query({
       for (const r of rows) {
         if (r.status !== "done") continue;
         const key = `${r.owner}/${r.repo}`;
+        if (!PRESETS.includes(key)) continue;
         const seen = latest.get(key);
         if (!seen || seen.createdAt < r.createdAt) latest.set(key, r);
       }
