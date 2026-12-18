@@ -5,6 +5,7 @@
 Dependabot opened 40 PRs. Theseus rehearses each upgrade in its own clean sandbox and tells you which ones break your build, before anyone merges.
 
 - **Live app:** https://giddy-leopard-663.convex.site
+- **Demo video:** https://youtu.be/gEhm93PC1Q4
 - **Backtest report:** [docs/BACKTEST.md](docs/BACKTEST.md)
 - **Build log:** [hackathon.md](hackathon.md)
 - Built for [Build Break](https://buildbreak.sh) week 1.
