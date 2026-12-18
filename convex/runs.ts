@@ -1,6 +1,7 @@
 import { v } from "convex/values";
 import { parseRepoUrl } from "../core/repoUrl";
 import { internal } from "./_generated/api";
+import type { Doc } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
 
 export const MSG_CAP = "Today's live runs are used up. Try again after 00:00 UTC.";
@@ -56,5 +57,22 @@ export const quotaToday = query({
   handler: async (ctx, { day }) => {
     const row = await ctx.db.query("quota").withIndex("by_day", (q) => q.eq("day", day)).unique();
     return { used: row?.used ?? 0, cap: cap(), disabled: disabled() };
+  },
+});
+
+export const replays = query({
+  args: {},
+  handler: async (ctx) => {
+    const latest = new Map<string, Doc<"runs">>();
+    for (const kind of ["replay", "cron"] as const) {
+      const rows = await ctx.db.query("runs").withIndex("by_kind", (q) => q.eq("kind", kind)).order("desc").take(100);
+      for (const r of rows) {
+        if (r.status !== "done") continue;
+        const key = `${r.owner}/${r.repo}`;
+        const seen = latest.get(key);
+        if (!seen || seen.createdAt < r.createdAt) latest.set(key, r);
+      }
+    }
+    return [...latest.values()].sort((a, b) => `${a.owner}/${a.repo}`.localeCompare(`${b.owner}/${b.repo}`));
   },
 });

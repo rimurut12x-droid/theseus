@@ -59,4 +59,17 @@ export default defineSchema({
     line: v.string(),
   }).index("by_run_t", ["runId", "t"]),
   quota: defineTable({ day: v.string(), used: v.number() }).index("by_day", ["day"]),
+  backtest: defineTable({
+    owner: v.string(),
+    repo: v.string(),
+    number: v.number(),
+    url: v.string(),
+    pkg: v.string(),
+    from: v.string(),
+    to: v.string(),
+    baseSha: v.string(),
+    label: v.union(v.literal("safe"), v.literal("breaking")),
+    lockedAt: v.string(),
+    runId: v.optional(v.id("runs")),
+  }).index("by_url", ["url"]),
 });
