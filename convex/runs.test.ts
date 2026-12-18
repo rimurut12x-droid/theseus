@@ -47,7 +47,7 @@ describe("runs.start", () => {
   it("creates a queued live run", async () => {
     const t = convexTest(schema, modules);
     const r = await t.mutation(api.runs.start, { url: URL });
-    if (!("runId" in r)) throw new Error("not admitted");
+    if (!r.runId) throw new Error("not admitted");
     const run = await t.query(api.runs.get, { runId: r.runId });
     expect(run).toMatchObject({ owner: "sindresorhus", repo: "slugify", kind: "live", status: "queued" });
   });

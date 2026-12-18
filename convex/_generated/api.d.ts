@@ -8,8 +8,11 @@
  * @module
  */
 
+import type * as events from "../events.js";
 import type * as rehearse from "../rehearse.js";
 import type * as runs from "../runs.js";
+import type * as sandbox from "../sandbox.js";
+import type * as telemetry from "../telemetry.js";
 import type * as validate from "../validate.js";
 
 import type {
@@ -19,8 +22,11 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  events: typeof events;
   rehearse: typeof rehearse;
   runs: typeof runs;
+  sandbox: typeof sandbox;
+  telemetry: typeof telemetry;
   validate: typeof validate;
 }>;
 
