@@ -3,7 +3,7 @@ import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import { internalMutation, type MutationCtx } from "./_generated/server";
 
-export const PRESETS: readonly string[] = ["sindresorhus/slugify", "chalk/chalk", "jonschlinkert/remarkable"];
+export const PRESETS: readonly string[] = ["expressjs/multer", "chalk/chalk", "chaijs/chai"];
 
 async function queue(ctx: MutationCtx, fullName: string, kind: "replay" | "cron") {
   const [owner, repo] = fullName.split("/");

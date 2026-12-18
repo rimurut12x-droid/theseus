@@ -113,6 +113,26 @@ describe("rehearsePackage", () => {
     expect(job?.verdict).toBe("grey");
   });
 
+  it("retries a failed clone before calling it an infrastructure error", async () => {
+    let fetches = 0;
+    const flaky: R = { exitCode: 128, output: "fatal: Could not resolve host: github.com", timedOut: false };
+    script.unshift([/git fetch/, flaky]);
+    const sandbox = await import("./sandbox");
+    const real = vi.mocked(sandbox.exec).getMockImplementation()!;
+    vi.mocked(sandbox.exec).mockImplementation(async (box, cmd, opts) => {
+      if (/git fetch/.test(cmd) && ++fetches >= 2) return ok();
+      return real(box, cmd, opts);
+    });
+    script.unshift([/grep -rlE/, ok("src/a.ts\n")], [/cat -- /, ok("import chalk from 'chalk'")]);
+    const t = convexTest(schema, modules);
+    const { runId, jobId } = await setup(t);
+    await t.action(internal.rehearse.rehearsePackage, { runId, jobId });
+    vi.mocked(sandbox.exec).mockImplementation(real);
+    const job = await t.run((ctx) => ctx.db.get("jobs", jobId));
+    expect(fetches).toBe(2);
+    expect(job?.verdict).toBe("green");
+  });
+
   it("marks the package red with failing test names", async () => {
     script.unshift([/run test/, fail(" FAIL  src/a.test.ts > colours output\nError: boom")]);
     script.unshift([/grep -rlE/, ok("src/a.ts\n")], [/cat -- /, ok("import chalk from 'chalk'")]);

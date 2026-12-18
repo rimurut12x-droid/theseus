@@ -57,14 +57,19 @@ async function stage(ctx: ActionCtx, c: Ctx, name: Stage, cmd: string): Promise<
 
 async function checkout(ctx: ActionCtx, c: Ctx, owner: string, repo: string, sha?: string) {
   const ref = sha ?? "HEAD";
-  const r = await sh(
-    ctx,
-    c,
-    `rm -rf ${DIR} && git init -q ${DIR} && cd ${DIR} && git remote add origin https://github.com/${owner}/${repo}.git && git fetch -q --depth 1 origin ${ref} && git checkout -q FETCH_HEAD`,
-    180,
-    "/home/daytona",
-  );
-  if (r.exitCode !== 0) throw new Error(`Could not fetch ${owner}/${repo}${sha ? `@${sha}` : ""}`);
+  // Fresh sandboxes sometimes fail DNS for a few seconds; try the clone three times before calling it infra.
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const r = await sh(
+      ctx,
+      c,
+      `rm -rf ${DIR} && git init -q ${DIR} && cd ${DIR} && git remote add origin https://github.com/${owner}/${repo}.git && git fetch -q --depth 1 origin ${ref} && git checkout -q FETCH_HEAD`,
+      180,
+      "/home/daytona",
+    );
+    if (r.exitCode === 0) return;
+    if (attempt < 3) await exec(c.box, `sleep ${attempt * 5}`, { cwd: "/home/daytona", timeoutSec: 30 });
+  }
+  throw new Error(`Could not fetch ${owner}/${repo}${sha ? `@${sha}` : ""}`);
 }
 
 async function readRepo(ctx: ActionCtx, c: Ctx) {
