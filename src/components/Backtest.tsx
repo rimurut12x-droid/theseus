@@ -6,7 +6,7 @@ const VERDICT_TEXT: Record<string, string> = {
   red: "red",
   yellow: "yellow (miss)",
   grey: "grey (miss)",
-  not_scored: "not scored: infra",
+  not_scored: "not scored",
   pending: "pending",
 };
 
@@ -26,7 +26,7 @@ export function Backtest() {
         <p className="muted">
           We took closed Dependabot PRs from public repos, labelled each one from what actually happened (merged untouched,
           CI failed, or a maintainer had to fix code), locked the list, and only then ran Theseus at each PR's base commit.
-          Yellow counts as a miss. Grey is retried once, then marked not scored. Every miss is listed.
+          Yellow counts as a miss. Grey is retried once, then marked not scored. PRs whose tests are already red before the upgrade are not scored. Every miss is listed.
         </p>
       </div>
       {summary && summary.total === 0 ? (
@@ -36,11 +36,11 @@ export function Backtest() {
           <div className="stats">
             <div className="stat">
               <span className="stat-num">{pct === null ? "–" : `${pct}%`}</span>
-              <span className="stat-label">agreement with history</span>
+              <span className="stat-label">{summary.matched} of {summary.scored} PRs matched history, yellow counted as a miss</span>
             </div>
             <div className="stat">
-              <span className="stat-num">{summary.matched}/{summary.scored}</span>
-              <span className="stat-label">PRs matched</span>
+              <span className="stat-num">{summary.decisiveMatched}/{summary.decisive}</span>
+              <span className="stat-label">green or red calls that matched history</span>
             </div>
             <div className="stat">
               <span className="stat-num">{summary.misses}</span>
@@ -48,7 +48,7 @@ export function Backtest() {
             </div>
             <div className="stat">
               <span className="stat-num">{summary.notScored + summary.pending}</span>
-              <span className="stat-label">{summary.pending ? `not scored or still running` : "not scored: infra"}</span>
+              <span className="stat-label">{summary.pending ? "not scored or still running" : "not scored: tests already red in the sandbox, or infra"}</span>
             </div>
           </div>
         )

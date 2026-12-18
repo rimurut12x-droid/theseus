@@ -33,7 +33,7 @@ describe("backtest", () => {
     const t = convexTest(schema, modules);
     await seed(t);
     expect(await t.query(api.backtest.summary, {})).toEqual({
-      matched: 1, scored: 3, misses: 2, notScored: 2, pending: 1, total: 6, lockedAt: LOCK,
+      matched: 1, scored: 3, misses: 2, notScored: 2, pending: 1, total: 6, lockedAt: LOCK, decisive: 2, decisiveMatched: 1,
     });
   });
 
@@ -54,7 +54,7 @@ describe("backtest", () => {
   it("summary is empty before the lock exists", async () => {
     const t = convexTest(schema, modules);
     expect(await t.query(api.backtest.summary, {})).toEqual({
-      matched: 0, scored: 0, misses: 0, notScored: 0, pending: 0, total: 0, lockedAt: null,
+      matched: 0, scored: 0, misses: 0, notScored: 0, pending: 0, total: 0, lockedAt: null, decisive: 0, decisiveMatched: 0,
     });
   });
 });

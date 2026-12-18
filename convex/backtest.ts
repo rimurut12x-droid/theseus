@@ -79,6 +79,11 @@ export const summary = query({
       notScored: all.filter((r) => r.verdict === "not_scored").length,
       pending: all.filter((r) => r.verdict === "pending").length,
       total: all.length,
+      // Rows where Theseus committed to green or red (yellow abstains), and how many of those matched history.
+      decisive: finished.filter((r) => r.verdict === "green" || r.verdict === "red").length,
+      decisiveMatched: finished.filter(
+        (r) => (r.label === "safe" && r.verdict === "green") || (r.label === "breaking" && r.verdict === "red"),
+      ).length,
       lockedAt: all[0]?.lockedAt ?? null,
     };
   },
