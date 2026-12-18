@@ -38,8 +38,9 @@ export const fetchNotes = internalAction({
         const to = job.targetVersion ?? job.latest;
         const key = process.env.FIRECRAWL_API_KEY;
         if (key) lines = breakingLines(await scrape(`https://github.com/${repo}/releases`, key), job.current, to);
-        if (!lines.length) {
-          const raw = await fetch(`https://raw.githubusercontent.com/${repo}/HEAD/CHANGELOG.md`);
+        for (const file of ["CHANGELOG.md", "HISTORY.md", "History.md", "changelog.md"]) {
+          if (lines.length) break;
+          const raw = await fetch(`https://raw.githubusercontent.com/${repo}/HEAD/${file}`);
           if (raw.ok) lines = breakingLines(await raw.text(), job.current, to);
         }
       }
