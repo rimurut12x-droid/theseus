@@ -68,6 +68,7 @@ export const finishJob = internalMutation({
       await ctx.db.patch("jobs", jobId, { state: "queued", attempts: job.attempts + 1, stages: result.stages });
     } else {
       await ctx.db.patch("jobs", jobId, { ...result, state: "done" });
+      if (result.verdict === "red") await ctx.scheduler.runAfter(0, internal.changelog.fetchNotes, { jobId });
     }
     await dispatchJobs(ctx, job.runId);
   },
@@ -87,3 +88,10 @@ export async function dispatchJobs(ctx: MutationCtx, runId: Id<"runs">) {
     await ctx.db.patch("runs", runId, { status: "done", finishedAt: Date.now() });
   }
 }
+
+export const setChangelog = internalMutation({
+  args: { jobId: v.id("jobs"), changelog: v.array(v.string()) },
+  handler: async (ctx, { jobId, changelog }) => {
+    await ctx.db.patch("jobs", jobId, { changelog });
+  },
+});

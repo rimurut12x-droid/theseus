@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as changelog from "../changelog.js";
 import type * as events from "../events.js";
 import type * as rehearse from "../rehearse.js";
 import type * as runs from "../runs.js";
@@ -22,6 +23,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  changelog: typeof changelog;
   events: typeof events;
   rehearse: typeof rehearse;
   runs: typeof runs;

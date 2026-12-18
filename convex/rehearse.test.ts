@@ -109,6 +109,24 @@ describe("rehearsePackage", () => {
     expect(job).toMatchObject({ verdict: "red", failing: ["colours output"], state: "done" });
   });
 
+  it("schedules changelog notes only for red packages", async () => {
+    script.unshift([/run test/, fail(" FAIL  src/a.test.ts > colours output")]);
+    const t = convexTest(schema, modules);
+    const { runId, jobId } = await setup(t);
+    await t.action(internal.rehearse.rehearsePackage, { runId, jobId });
+    const scheduled = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+    expect(scheduled.map((s) => s.name)).toContain("changelog:fetchNotes");
+  });
+
+  it("does not fetch changelog notes for green packages", async () => {
+    script.unshift([/grep -rlE/, ok("src/a.ts\n")], [/cat -- /, ok("import chalk from 'chalk'")]);
+    const t = convexTest(schema, modules);
+    const { runId, jobId } = await setup(t);
+    await t.action(internal.rehearse.rehearsePackage, { runId, jobId });
+    const scheduled = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+    expect(scheduled.map((s) => s.name)).not.toContain("changelog:fetchNotes");
+  });
+
   it("marks the package yellow when nothing imports it", async () => {
     const t = convexTest(schema, modules);
     const { runId, jobId } = await setup(t);
