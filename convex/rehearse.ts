@@ -16,6 +16,7 @@ import { validateRepoFiles } from "./validate";
 
 export const MSG_BASELINE_RED = "Your tests are already red before any upgrade.";
 export const MSG_NO_BUILD = "The project does not install or build on a clean machine, so upgrades cannot be judged.";
+export const MSG_BASELINE_TIMEOUT = "The baseline ran out of time, so upgrades cannot be judged.";
 export const MSG_UP_TO_DATE = "Every direct dependency is already on its latest version.";
 export const MSG_OUTDATED_UNREADABLE = "Could not read the list of outdated packages, so nothing was rehearsed.";
 
@@ -134,7 +135,10 @@ export const validateAndBaseline = internalAction({
         const stages = await buildStages(ctx, c, pm, pkg!, pmCommands(pm).install);
         const bad = stages.find((s) => s.result.status !== "pass" && s.result.status !== "skip");
         if (bad) {
-          const message = bad.result.stage === "test" && bad.result.status === "fail" ? MSG_BASELINE_RED : MSG_NO_BUILD;
+          const message =
+            bad.result.status === "timeout" ? MSG_BASELINE_TIMEOUT
+            : bad.result.stage === "test" ? MSG_BASELINE_RED
+            : MSG_NO_BUILD;
           await ctx.runMutation(internal.events.setRun, { runId, status: bad.result.stage === "test" && bad.result.status === "fail" ? "baseline_red" : "failed", message, finished: true });
           return;
         }

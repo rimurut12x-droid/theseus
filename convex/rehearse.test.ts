@@ -77,6 +77,17 @@ describe("validateAndBaseline", () => {
     expect(jobs.filter((j) => j.state === "queued")).toHaveLength(2);
   });
 
+  it("says the baseline timed out, not that the project does not build, when tests run too long", async () => {
+    script.unshift([/run test/, { exitCode: null, output: "", timedOut: true }]);
+    const t = convexTest(schema, modules);
+    const runId = await newRun(t);
+    await t.action(internal.rehearse.validateAndBaseline, { runId });
+    expect(await t.run((ctx) => ctx.db.get("runs", runId))).toMatchObject({
+      status: "failed",
+      message: "The baseline ran out of time, so upgrades cannot be judged.",
+    });
+  });
+
   it("stops the run instead of claiming everything is up to date when outdated output is unreadable", async () => {
     script.unshift([/outdated/, fail("npm error code ETIMEDOUT")]);
     const t = convexTest(schema, modules);
