@@ -51,7 +51,7 @@ export function LiveForm({ onStarted }: { onStarted: (id: Id<"runs">) => void })
             onChange={(e) => setUrl(e.target.value)}
             aria-label="GitHub repository URL"
           />
-          <button className="btn btn-primary" disabled={busy || left === 0}>{busy ? "Starting…" : CTA}</button>
+          <button type="button" className="btn btn-primary" disabled={busy || left === 0}>{busy ? "Starting…" : CTA}</button>
         </form>
       )}
       {error && <p className="form-error" role="alert">{error}</p>}
